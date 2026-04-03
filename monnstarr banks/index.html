@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monnstarr Bank Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+<h2>Monnstarr Bank</h2>
+<a href="#">Dashboard</a>
+<a href="history.html">History</a>
+<a href="pin.html">Logout</a>
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<header>
+<h1>Smart Banking Dashboard</h1>
+</header>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+<h3>Balance</h3>
+<h2>₦<span id="balance">0</span></h2>
+</div>
+
+<div class="card income">
+<h3>Income</h3>
+<h2>₦<span id="income">0</span></h2>
+</div>
+
+<div class="card expense">
+<h3>Expense</h3>
+<h2>₦<span id="expense">0</span></h2>
+</div>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+
+<div style="margin-bottom:15px;">
+<button id="incomeBtn">+ Income</button>
+<button id="expenseBtn">- Expense</button>
+</div>
+
+<!-- FORM -->
+
+<form id="form" style="display:none;">
+
+<input type="hidden" id="type">
+
+<select id="category" required></select>
+
+<select id="method" required>
+<option value="">Payment Method</option>
+<option value="cash">Cash</option>
+<option value="card">Card</option>
+<option value="bank">Bank Transfer</option>
+</select>
+
+<input type="text" id="text" placeholder="Description" required>
+<input type="number" id="amount" placeholder="Amount" required>
+
+<button type="submit">Submit Transaction</button>
+
+</form>
+
+<!-- LIST -->
+
+<ul id="list"></ul>
+
+</div>
+
+</div>
+
+<!-- LOADER -->
+
+<div id="loader" class="loader hidden">
+<div class="spinner"></div>
+<p>Processing...</p>
+</div>
+
+<script src="app2.js"></script>
+
+</body>
+</html>

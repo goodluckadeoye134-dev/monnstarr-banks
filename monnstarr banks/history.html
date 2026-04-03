@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction History</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+<div class="header">
+<div class="brand">Monnstarr <span>Bank</span> History</div>
+<button class="back" onclick="goBack()">← Dashboard</button>
+</div>
+
+<div class="card">
+
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Type</th>
+<th>Category</th>
+<th>Method</th>
+<th>Date & Time</th>
+<th>Amount</th>
+</tr>
+</thead>
+
+<tbody id="historyBody"></tbody>
+
+</table>
+
+<div id="empty" class="empty">No transactions found</div>
+
+</div>
+
+<script>
+
+/* BACK BUTTON */
+function goBack(){
+window.location.href = "dashboard.html";
+}
+
+/* LOAD DATA */
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+const body = document.getElementById("historyBody");
+const empty = document.getElementById("empty");
+
+/* FORMAT DATE */
+function formatDate(dateString){
+if(!dateString) return "N/A";
+return new Date(dateString).toLocaleString();
+}
+
+/* LOAD HISTORY */
+function loadHistory(){
+
+body.innerHTML = "";
+
+if(transactions.length === 0){
+empty.style.display = "block";
+return;
+}
+
+empty.style.display = "none";
+
+/* NEWEST FIRST (bank style) */
+transactions.slice().reverse().forEach(t => {
+
+const isIncome = t.type === "deposit";
+
+const row = document.createElement("tr");
+
+row.innerHTML = `
+<td>
+<strong>${t.text}</strong><br>
+<small style="color:#8aa0b6">${t.id}</small>
+</td>
+
+<td>${isIncome ? "Income" : "Expense"}</td>
+
+<td>${t.category || "N/A"}</td>
+
+<td>${t.method || "N/A"}</td>
+
+<td>${formatDate(t.date)}</td>
+
+<td style="color:${isIncome ? '#00d38a' : '#ffb020'}">
+${isIncome ? '+' : '-'}₦${t.amount}
+</td>
+`;
+
+body.appendChild(row);
+
+});
+  
+}
+
+loadHistory();
+
+</script>
+<script src="app2.js"></script>
+</body>
+</html>

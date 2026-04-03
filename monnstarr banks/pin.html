@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIN Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0b0f14;">
+
+<div style="background:#111823;padding:30px;border-radius:12px;width:300px;text-align:center;border:1px solid #1f2a3a;">
+
+<h2 style="color:#00d4ff;margin-bottom:15px;">Monnstarr Bank</h2>
+
+<p id="msg" style="color:#8aa0b6;margin-bottom:10px;">Enter your PIN</p>
+
+<input id="pinInput" type="password" maxlength="4"
+placeholder="4-digit PIN"
+style="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #1f2a3a;background:#0f1622;color:white;">
+
+<button onclick="submitPin()"
+style="width:100%;padding:10px;border:none;border-radius:8px;background:linear-gradient(135deg,#1f6fff,#00d4ff);color:white;cursor:pointer;">
+Continue </button>
+
+</div>
+
+<script src="pin.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
